@@ -11,10 +11,6 @@ function json(response, status, data) {
   }).end(JSON.stringify(data));
 }
 
-export default function handleReservation(request, response) {
-  return reservation(request, response, process.env);
-}
-
 export async function reservation(request, response, env) {
   if (request.method !== 'POST') {
     response.setHeader('Allow', 'POST');

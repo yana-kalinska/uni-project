@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname } from 'node:path';
 import { parseEnv } from 'node:util';
-import { reservation } from '../../api/arcano-reservations.mjs';
+import { reservation } from './reservations.mjs';
 
 const arcanoPath = '/projects/arcano/';
 const types = {

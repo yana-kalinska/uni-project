@@ -35,7 +35,7 @@ With an empty template ID the server sends the built-in plain-text email.
 
 ### Vercel
 
-Use the repository root as the Vercel project’s Root Directory. Vercel serves the landing pages and runs `api/arcano-reservations.mjs` as a Node.js Function. Set `RESEND_API_KEY` and `RESEND_FROM` under **Project Settings → Environment Variables** for Production, then deploy the updated repository. For a demo without a verified domain, use `Arcano Reservations <onboarding@resend.dev>` and submit the reservation form with your Resend account email.
+Use the repository root as the Vercel project’s Root Directory. Vercel serves the landing pages and runs `api/arcano-reservations.js` as a Node.js Function. Set `RESEND_API_KEY` and `RESEND_FROM` under **Project Settings → Environment Variables** for Production, then deploy the updated repository. For a demo without a verified domain, use `Arcano Reservations <onboarding@resend.dev>` and submit the reservation form with your Resend account email.
 
 ## Visual direction
 
