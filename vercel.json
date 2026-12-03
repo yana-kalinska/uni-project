@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    { "src": "api/arcano-reservations.mjs", "use": "@vercel/node" },
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "shared/**/*.css", "use": "@vercel/static" },
+    { "src": "projects/**/*.{html,css,js,jpg,png,svg}", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/arcano-reservations", "dest": "/api/arcano-reservations.mjs" },
+    { "handle": "filesystem" }
+  ]
+}
