@@ -54,20 +54,50 @@ document.querySelectorAll('[role=tablist]').forEach(list => {
 const booking = document.querySelector('#booking');
 let bookingTrigger;
 const date = document.querySelector('#booking-date');
-const today = new Date();
-date.min = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+const bookingForm = document.querySelector('#booking-form');
+const bookingStatus = document.querySelector('#booking-status');
+date.min = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Madrid'}).format(new Date());
+
 document.querySelectorAll('[data-reserve]').forEach(button => button.addEventListener('click', () => {
-  closeNavigation(); bookingTrigger = button; document.querySelector('#booking-status').textContent = ''; booking.showModal();
+  closeNavigation(); bookingTrigger = button; booking.showModal();
 }));
 document.querySelector('.close-dialog').addEventListener('click', () => booking.close());
 booking.addEventListener('click', e => {if(e.target === booking) {const r = booking.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) booking.close();}});
 booking.addEventListener('close', () => bookingTrigger?.focus());
-document.querySelector('#booking-form').addEventListener('submit',e => {
-  e.preventDefault();
-  const formatted = new Date(`${date.value}T12:00:00`).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  const status = document.querySelector('#booking-status');
-  status.textContent = `Your preference: ${document.querySelector('#booking-guests').value}, ${formatted} at ${document.querySelector('#booking-time').value}. Confirm availability with Arcano. `;
-  const link = document.createElement('a'); link.href = 'https://www.arcanobarcelona.com/en/reservas'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Open official reservations'; link.className = 'booking-link'; status.append(link);
+bookingForm.addEventListener('input', () => {
+  if (!bookingForm.querySelector('[type=submit]').disabled) bookingStatus.textContent = '';
+});
+bookingForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = event.submitter || bookingForm.querySelector('[type=submit]');
+  if (submit.disabled) return;
+
+  const details = Object.fromEntries(new FormData(bookingForm));
+  const fields = [...bookingForm.querySelectorAll('input, select, [type=submit]')];
+  fields.forEach(field => { field.disabled = true; });
+  bookingStatus.textContent = 'Sending your reservation details…';
+  try {
+    const response = await fetch(bookingForm.action, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(details),
+      signal: AbortSignal.timeout(15000)
+    });
+    const result = await response.json();
+    if (response.ok && result.ok) {
+      bookingStatus.textContent = 'Check your inbox for your reservation details. ';
+    } else if (result.code === 'test_recipient') {
+      bookingStatus.textContent = 'For this demo, enter the email address you use to sign in to Resend. ';
+    } else if (result.code === 'email_not_configured' && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
+      bookingStatus.textContent = 'Add a Resend sending key to projects/arcano/.env, then try again. ';
+    } else {
+      throw new Error('Email request failed');
+    }
+  } catch {
+    bookingStatus.textContent = 'We couldn’t send your email. Please try again.';
+  } finally {
+    fields.forEach(field => { field.disabled = false; });
+  }
 });
 
 const toggle = document.querySelector('#nav-toggle');

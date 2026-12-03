@@ -270,6 +270,10 @@ button {
 }
 
 .page-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: 0.875rem;
   color: inherit;
   text-underline-offset: 4px;
 }

@@ -1,0 +1,13 @@
+{
+  "name": "uni-project",
+  "private": true,
+  "scripts": {
+    "start": "node projects/arcano/server.mjs"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "resend": "^6.41.0"
+  }
+}

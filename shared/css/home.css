@@ -20,15 +20,6 @@ body {
   width: min(100%, 1100px);
 }
 
-.eyebrow {
-  margin-bottom: 16px;
-  color: #725d4b;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 h1 {
   margin-bottom: clamp(28px, 5vw, 52px);
   font-size: clamp(2.8rem, 8vw, 6.5rem);

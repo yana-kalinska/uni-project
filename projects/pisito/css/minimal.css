@@ -81,7 +81,7 @@ main h1 { font-family: Georgia, serif; font-size: clamp(32px, 3.6vw, 48px); font
 .price { font-size: 15px; margin-bottom: 28px; color: var(--color-muted); }
 .price strong { font-size: 25px; font-weight: 500; color: var(--color-ink); margin-right: 5px; }
 .property-data > figure > img { width: 100%; aspect-ratio: 1.55; object-fit: cover; border-radius: 4px; }
-figcaption { margin-top: 9px; color: var(--color-muted); font-size: 11px; }
+figcaption { margin-top: 9px; color: var(--color-muted); font-size: 0.875rem; }
 .property-data h2 { font-size: 17px; margin: 28px 0 12px; font-weight: 500; }
 .property-data > p:not(.price) { color: var(--color-muted); max-width: 65ch; }
 .property-data > ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -101,15 +101,16 @@ figcaption { margin-top: 9px; color: var(--color-muted); font-size: 11px; }
 .contact > div > p { font-size: 12px; color: var(--color-muted); }
 .contact > div > p a { display: block; font-size: 17px; margin-top: 4px; }
 .contact form { gap: 16px; margin-top: 8px; }
-body main label { font-size: 10px; letter-spacing: 0.06em; }
+body main label { font-size: 0.875rem; letter-spacing: 0.06em; }
 .contact form > div > label:first-child { display: block; margin-bottom: 6px; }
 .contact input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), .contact select, .contact textarea {
-  border-radius: 3px; padding: 10px 11px; font-size: 12px; background: var(--color-page-base);
+  border-radius: 3px; padding: 10px 11px; font-size: 1rem; background: var(--color-page-base);
 }
 .contact textarea { min-height: 90px; resize: vertical; }
-.contact fieldset { padding: 0; border: 0; font-size: 11px; }
-.contact legend { margin-bottom: 6px; color: var(--color-muted); font-size: 11px; }
-.contact form input[type="submit"] { padding: 14px; border-radius: 3px; box-shadow: none; font-size: 11px; letter-spacing: 0.13em; }
+.contact fieldset { padding: 0; border: 0; font-size: 0.875rem; }
+.contact legend { margin-bottom: 6px; color: var(--color-muted); font-size: 0.875rem; }
+.contact form input[type="submit"] { padding: 14px; border-radius: 3px; box-shadow: none; min-height: 44px; font-size: 0.875rem; letter-spacing: 0.13em; }
+.contact form [role="status"]:empty { margin: 0; }
 .contact form input[type="submit"]:hover { box-shadow: none; }
 aside { max-width: 1200px; padding-top: 36px; border-top: 1px solid var(--color-card-border); margin-bottom: 56px; }
 aside h2 { font-family: Georgia, serif; font-size: 30px; font-weight: 400; margin-bottom: 26px; }
