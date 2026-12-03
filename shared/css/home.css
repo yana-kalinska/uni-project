@@ -116,3 +116,8 @@ h1 {
 }
 
 .project-arcano { color: #f1e8d7; background: linear-gradient(145deg, #511426, #260914); }
+
+.project-pages {
+  color: #213e2a;
+  background: linear-gradient(145deg, #e8f4dc, #cce4ce);
+}
